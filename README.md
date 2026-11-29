@@ -52,7 +52,7 @@ the date itself, and the news cutoff is fixed at
 - A six-event UTC timeline, a pin map of the 15 stories — drawn at a
   uniform scale from Natural Earth coastline data, so the continents
   keep their true proportions — and a DATE CHECK panel that sets
-  aside nine 27 November stories which are not 28 November news.
+  aside eight 27 November stories which are not 28 November news.
   Every map pin sits at the true longitude/latitude of its story
   (Taipei, the Falklands, Melbourne, Kyiv, Tirana, Lusail, Gaza,
   Sanaa, New York, Washington DC, Los Angeles, El Hierro, Asadabad,
