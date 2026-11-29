@@ -5,7 +5,7 @@
 [![reward](https://make.fun/badge/news-image-20261128/Zoldix/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 
 One newspaper front page for **Saturday 28 November 2026** (UTC): the
-day's 14 main stories from 6 regions in a single 1024×1024 image, set
+day's 15 main stories from 6 regions in a single 1024×1024 image, set
 in large type so the page reads at a glance — and at thumbnail size.
 This repository is the entry for the make.fun competition
 `news-image-20261128`. (Slim edition: only the main stories, following
@@ -32,12 +32,13 @@ the date itself, and the news cutoff is fixed at
 - **Third story:** Coalition ousts Labor in Victoria — the
   Liberal-National coalition wins 49 of 88 seats, ending 12 years of
   Labor rule. (Reuters; CONFIRMED)
-- **Eleven main cards:** Russia downs 1,246 drones · Tear gas in
+- **Twelve main cards:** Russia downs 1,246 drones · Tear gas in
   Tirana protests · Russell takes Qatar pole · MSF condemns Gaza
   strike · Houthis: strikes hit Sanaa · Macy's 100th parade marches ·
   Black Friday sales hit $13.1bn · 5.0 quake shakes Los Angeles ·
   Canary boat toll rises to 14 · School blast kills 7 in Kunar ·
-  Nearly 200,000 still in dark. The cards use the slim prototype's
+  Nearly 200,000 still in dark · Honduras bus crash kills 9. The
+  cards use the slim prototype's
   card template (region-colour top band, circular number badge,
   source pill and region name in the bottom row); every card also
   carries a small flat-vector illustration on its right side — a
@@ -45,24 +46,27 @@ the date itself, and the news cutoff is fixed at
   crowd with a flag, an F1 car under a chequered flag, a clinic tent
   with a red cross, explosion smoke over a city, a parade balloon,
   a shopping bag with a rising chart, shaking towers, a rescue boat,
-  a school with blast smoke, a dark house under lightning) — never
-  a portrait of a real person.
-- A six-event UTC timeline, a pin map of the 14 stories — drawn at a
+  a school with blast smoke, a dark house under lightning, a yellow
+  bus on a winding mountain road) — never a portrait of a real
+  person.
+- A six-event UTC timeline, a pin map of the 15 stories — drawn at a
   uniform scale from Natural Earth coastline data, so the continents
   keep their true proportions — and a DATE CHECK panel that sets
   aside nine 27 November stories which are not 28 November news.
   Every map pin sits at the true longitude/latitude of its story
   (Taipei, the Falklands, Melbourne, Kyiv, Tirana, Lusail, Gaza,
   Sanaa, New York, Washington DC, Los Angeles, El Hierro, Asadabad,
-  Missouri), with nudges of at most 8 px used only to separate pins
-  in the US and Europe/Middle East clusters. The last card row holds
-  two cards, centred, so no grid cell dangles empty.
+  Missouri, Comayagua), with nudges of at most 8 px used only to
+  separate pins in the US and Europe/Middle East clusters. The last
+  card row holds three cards, so the card grid is full with no
+  empty cell.
 - No Africa card this round: no Africa story dated 28 November 2026
   could be verified from two major outlets (the CAS ruling on
   Senegal's AFCON title was 24 November; Uganda's Lubero withdrawal
   was announced 27 November; the ECOWAS communiqué on Guinea-Bissau
-  was dated 27 November), so the slate is 14 stories from 6 regions
-  rather than a forced 15th.
+  was dated 27 November), so the slate covers 6 regions; the 15th
+  story is the Honduras bus crash in Latin America (Reuters,
+  datelined Tegucigalpa, Nov 28; EFE carried the same toll).
 
 ## Verification
 
