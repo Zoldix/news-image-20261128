@@ -32,12 +32,12 @@ the date itself, and the news cutoff is fixed at
 - **Third story:** Coalition ousts Labor in Victoria — the
   Liberal-National coalition wins 49 of 88 seats, ending 12 years of
   Labor rule. (Reuters; CONFIRMED)
-- **Twelve main cards:** Russia downs 1,246 drones · Tear gas in
+- **Twelve main cards:** Russia says 1,246 drones downed · Tear gas in
   Tirana protests · Russell takes Qatar pole · MSF condemns Gaza
   strike · Houthis: strikes hit Sanaa · Macy's 100th parade marches ·
-  Black Friday sales hit $13.1bn · 5.0 quake shakes Los Angeles ·
+  Black Friday sales hit $13.1B · 5.0 quake shakes Los Angeles ·
   Canary boat toll rises to 14 · School blast kills 7 in Kunar ·
-  Nearly 200,000 still in dark · Honduras bus crash kills 9. The
+  191,000 still without power · Honduras bus crash kills 9. The
   cards use the slim prototype's
   card template (region-colour top band, circular number badge,
   source pill and region name in the bottom row); every card also
