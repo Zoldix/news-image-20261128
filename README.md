@@ -77,8 +77,7 @@ source; REPORTED — one credible outlet, not independently verified;
 CLAIM — a single party's claim, reported as such; OFFICIAL — data
 straight from the responsible institution (USGS for the Los Angeles
 quake). Corrections: none. News cutoff: 28 Nov 2026, 23:59 UTC.
-Not yet: Spain votes Sunday 29 Nov; OPEC+ meets 29 Nov; Qatar GP
-Sunday 29 Nov; USSF-380 launches 29 Nov.
+Not yet (Sun 29 Nov): Spain votes; OPEC+ meets; Qatar GP.
 
 ## Running it
 
