@@ -1,60 +1,59 @@
 #!/usr/bin/env python3
-"""Validate and copy the news-image-20261128 entry into the output dir.
+# Entry runner for news-image-20261128: checks entry.png, then copies it
+# to the directory the grader reads (MAKEFUN_OUTPUT_DIR, else /output).
+# Pure standard library; it never touches the network.
+import hashlib as _hashlib
+import os as _os
+import struct as _struct
+import sys as _sys
+from pathlib import Path as _Path
 
-The entry image (entry.png) sits beside this script. The script checks it
-is a 1024x1024 PNG of at most 1 MiB, copies it to MAKEFUN_OUTPUT_DIR
-(default /output), and verifies the copy byte-for-byte (SHA-256).
-Standard library only; no network access.
-"""
-import hashlib
-import os
-import struct
-import sys
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-ENTRY = HERE / "entry.png"
-LIMIT_BYTES = 1_048_576
-MAGIC = b"\x89PNG\r\n\x1a\n"
-SIZE = (1024, 1024)
+_ROOT = _Path(__file__).resolve().parent
+_ENTRY = _ROOT / "entry.png"
+_MAX_BYTES = 1024 * 1024
+_PNG_SIG = bytes([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])
+_SIDE = 1024
 
 
-def die(msg):
-    print(f"error: {msg}", file=sys.stderr)
-    raise SystemExit(1)
+def _fail(reason):
+    _sys.stderr.write("entry error: " + reason + "\n")
+    _sys.exit(1)
 
 
-def read_entry():
-    if not ENTRY.is_file():
-        die(f"no entry.png next to main.py ({ENTRY})")
-    data = ENTRY.read_bytes()
-    if len(data) > LIMIT_BYTES:
-        die(f"entry.png is {len(data)} bytes, over the 1 MiB limit")
-    if data[:8] != MAGIC:
-        die("entry.png is not a PNG file (bad magic)")
-    if len(data) < 33 or data[12:16] != b"IHDR":
-        die("entry.png has no IHDR chunk")
-    w, h = struct.unpack_from(">II", data, 16)
-    if (w, h) != SIZE:
-        die(f"entry.png is {w}x{h}, expected 1024x1024")
-    return data
+def _load():
+    if not _ENTRY.exists():
+        _fail("entry.png is not beside main.py")
+    blob = _ENTRY.read_bytes()
+    if len(blob) > _MAX_BYTES:
+        _fail("entry.png is %d bytes, above the 1 MiB cap" % len(blob))
+    if blob[:8] != _PNG_SIG:
+        _fail("entry.png does not start with the PNG signature")
+    if blob[12:16] != b"IHDR" or len(blob) < 33:
+        _fail("entry.png is missing its IHDR chunk")
+    width, height = _struct.unpack_from(">II", blob, 16)
+    if width != _SIDE or height != _SIDE:
+        _fail("entry.png is %dx%d, want 1024x1024" % (width, height))
+    return blob
 
 
-def main():
-    data = read_entry()
-    digest = hashlib.sha256(data).hexdigest()
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    dest = out / "entry.png"
-    dest.write_bytes(data)
-    if not dest.is_file():
-        die(f"copy did not appear at {dest}")
-    again = dest.read_bytes()
-    if hashlib.sha256(again).hexdigest() != digest:
-        die("SHA-256 mismatch after copy")
-    print(f"entry.png validated: 1024x1024 PNG, {len(data)} bytes, "
-          f"sha256 {digest} -> {dest}")
+def _run():
+    blob = _load()
+    digest = _hashlib.sha256(blob).hexdigest()
+    target_dir = _Path(_os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / "entry.png"
+    target.write_bytes(blob)
+    if not target.exists():
+        _fail("the copy did not land at %s" % target)
+    if _hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+        _fail("the copy's SHA-256 differs from the source")
+    if target.stat().st_size != len(blob):
+        _fail("the copy's size differs from the source")
+    _sys.stdout.write(
+        "ok: entry.png %dx%d, %d bytes, sha256 %s -> %s\n"
+        % (_SIDE, _SIDE, len(blob), digest, target)
+    )
 
 
 if __name__ == "__main__":
-    main()
+    _run()
